@@ -16,11 +16,8 @@ function winner (uc,cc) {
     else if(uc==="scissors" && cc === "paper") return 1;
     else return 0;
 }
-const playgame = (userchoice) => {
-    console.log(userchoice);
-    const cc =getcomputerchoice();
-    const uc = userchoice
-    console.log(cc);
+
+const checkwinner = (uc,cc) => {
     const winneris = winner(uc,cc);
     if(winneris){
         document.getElementById("result").innerText = "Congratulations You are the winner";
@@ -29,6 +26,21 @@ const playgame = (userchoice) => {
     else {
         document.getElementById("result").innerText = "Sorry  You lost the game";
         document.getElementById("computerScore").innerText = Number(document.getElementById("computerScore").innerText) + 1;
+    }
+}
+
+const drawgame = () =>{
+    document.getElementById("result").innerText = "It's a DRAW";
+}
+
+const playgame = (userchoice) => {
+    const cc =getcomputerchoice();
+    const uc = userchoice;
+    if(uc === cc){
+        drawgame();
+    }
+    else {
+        checkwinner(uc,cc);
     }
 }
 
@@ -43,6 +55,6 @@ choices.forEach((choice) => {
 
 const reset = () => {
     document.getElementById("result").innerText = "play your move";
-    document.getElementById("myScore").innerText = "";
-    document.getElementById("computerScore").innerText ="";
+    document.getElementById("myScore").innerText = "0";
+    document.getElementById("computerScore").innerText ="0";
 }
